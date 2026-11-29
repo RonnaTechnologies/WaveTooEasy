@@ -87,8 +87,11 @@ namespace
         }
     }
 
-    int prev_value = 1;
+    float prev_volume = default_volume;
     std::string current_kit = "1";
+    float volume = default_volume;
+    config::Params config_params{};
+    constexpr const char* config_file = "config.json";
 
 } // namespace
 
@@ -140,20 +143,14 @@ void setup()
 void loop()
 {
     const auto now = micros();
-    const auto value = static_cast<int>(analogRead(A10));
+    const auto adc_value = static_cast<int>(analogRead(A10));
 
     top_button.poll(now);
+    bottom_button.poll(now);
 
     if (top_button.pressed())
     {
-        current_kit = current_kit == "1" ? "2" : "1";
-        module.set_kit(current_kit);
-        module.print(String{ "changed state" });
-    }
-
-    if (value != 0 && abs(prev_value - value) > volume_change_threshold)
-    {
-        const auto volume = static_cast<float>(value) / 4096.F;
+        // current_kit = current_kit == "1" ? "2" : "1";
         // module.set_volume(volume);
         prev_value = value;
     }
