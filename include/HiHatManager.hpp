@@ -40,8 +40,8 @@ namespace proc
 
     private:
         static constexpr auto closed_hihat_note = std::uint8_t{ 42 };
-        static constexpr auto half_open_hihat_note = std::uint8_t{ 48 };
-        static constexpr auto open_hihat_note = std::uint8_t{ 46 };
+        static constexpr auto half_open_hihat_note = std::uint8_t{ 46 };
+        static constexpr auto open_hihat_note = std::uint8_t{ 48 };
         static constexpr auto pedal_hihat_note = std::uint8_t{ 44 };
 
         static constexpr auto hihat_cc = std::uint8_t{ 4 };
