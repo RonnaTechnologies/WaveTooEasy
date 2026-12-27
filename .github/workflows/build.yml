@@ -7,8 +7,8 @@ on:
 
 env:
   ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://ronnatech.com/wp-content/uploads/package_ronnatech_index.json
-  FQBN: ronnatech:stm32f401:wavetooeasy   
-  SKETCH: .                             
+  FQBN: ronnatech:stm32f401:wavetooeasy
+  SKETCH: .
 
 jobs:
   build:
@@ -22,6 +22,11 @@ jobs:
         run: |
           arduino-cli core update-index
           arduino-cli core install ronnatech:stm32f401@1.1.2
+
+      - name: Install libraries
+        run: |
+          arduino-cli lib update-index
+          arduino-cli lib install "ArduinoJson@7.4.2"
 
       - name: Compile
         run: arduino-cli compile --fqbn "$FQBN" --output-dir "$RUNNER_TEMP/out" "$SKETCH"
