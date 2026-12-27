@@ -1,0 +1,37 @@
+name: Build firmware
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://ronnatech.com/wp-content/uploads/package_ronnatech_index.json
+  FQBN: ronnatech:stm32f401:wavetooeasy   
+  SKETCH: .                             
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: Install board core
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install ronnatech:stm32f401@1.1.2
+
+      - name: Compile
+        run: arduino-cli compile --fqbn "$FQBN" --output-dir "$RUNNER_TEMP/out" "$SKETCH"
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v6
+        with:
+          name: firmware
+          path: |
+            ${{ runner.temp }}/out/*.bin
+            ${{ runner.temp }}/out/*.hex
+            ${{ runner.temp }}/out/*.elf
+          if-no-files-found: error
