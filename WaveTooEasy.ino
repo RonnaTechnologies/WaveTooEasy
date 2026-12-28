@@ -184,7 +184,7 @@ void loop()
 
     volume = std::clamp(static_cast<float>(adc_value) / 4096.F, 0.F, 1.F);
 
-    if (abs(volume - prev_volume) > .025)
+    if (abs(volume - prev_volume) > .025F)
     {
 
         prev_volume = volume;

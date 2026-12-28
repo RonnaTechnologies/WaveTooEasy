@@ -225,7 +225,7 @@ namespace sound
         static constexpr const char* config_file = "config.json";
         static constexpr auto beep_player_index = PlayersPool::getMaxPlayers() - 1;
 
-        PlayersPool players = PlayersPool::getInstance();
+        PlayersPool& players = PlayersPool::getInstance();
         midi::serial serial_midi;
         proc::PlayerManager<beep_player_index> player_manager{ &millis };
         proc::HiHatManager hi_hat_manager;
