@@ -1,5 +1,8 @@
 # Artekit WaveTooEasy - Firmware
 
+[![Build firmware](https://github.com/RonnaTechnologies/WaveTooEasy/actions/workflows/build.yml/badge.svg)](https://github.com/RonnaTechnologies/WaveTooEasy/actions/workflows/build.yml)
+[![Unit tests](https://github.com/RonnaTechnologies/WaveTooEasy/actions/workflows/tests.yml/badge.svg)](https://github.com/RonnaTechnologies/WaveTooEasy/actions/workflows/tests.yml)
+
 This repository contains the source code for the main firmware of the [Artekit WaveTooEasy](https://www.artekit.eu/products/devboards/wavetooeasy/) board.
 
 [![](https://www.artekit.eu/resources/doc/wavetooeasy/wavetooeasy-manual.jpg)](https://www.artekit.eu/products/devboards/wavetooeasy/)

@@ -22,20 +22,4 @@ FetchContent_MakeAvailable(ArduinoJson)
 
 enable_testing()
 
-# Your test executable
-add_executable(sound_module_tests tests/tests.cxx src/FileSystem.cpp
-        include/reflect_json.hpp)
-target_compile_features(sound_module_tests PRIVATE cxx_std_26)
-set_target_properties(sound_module_tests PROPERTIES CXX_EXTENSIONS OFF)
-if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-    target_compile_options(sound_module_tests PRIVATE -freflection)
-endif ()
-target_include_directories(sound_module_tests PRIVATE include)
-target_link_libraries(sound_module_tests PRIVATE Catch2::Catch2WithMain ArduinoJson)
-target_compile_definitions(sound_module_tests PRIVATE
-        $<$<CONFIG:Debug>:TESTS_ENABLED=1>
-        ARDUINOJSON_ENABLE_PROGMEM=0
-)
-
-include(Catch)
-catch_discover_tests(sound_module_tests)
+add_subdirectory(tests)
